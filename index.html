@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xcel Career Marketing Plan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Soothing Sage & Sand -->
+    <!-- Application Structure Plan: The application is structured as an interactive dashboard. The top-level presents the main theme and key performance indicators (KPIs) for an immediate overview of goals. The core of the application uses a tab-based navigation system for different marketing channels (Paid Ads, Content, Social Media, etc.). This non-linear, task-oriented structure was chosen because a marketing plan is a living document referenced daily, not a static report read once. This design allows a user to quickly access specific channel strategies (e.g., "What are today's social posts?") without scrolling through irrelevant information, transforming the plan from a document into a functional, daily-use tool. -->
+    <!-- Visualization & Content Choices: Report Info -> KPIs (Enrollments, Leads). Goal -> Track Progress. Viz -> Dynamic stat cards with progress bars (HTML/CSS) and a donut chart (Chart.js) to visualize the lead-to-enrollment funnel. Justification -> Provides an immediate, quantifiable view of success. Report Info -> Paid Ad Budget Split. Goal -> Compare. Viz -> Bar Chart (Chart.js). Justification -> Clearly illustrates resource allocation. Report Info -> Email Nurturing Sequence. Goal -> Organize. Viz -> Process flow diagram built with HTML/Tailwind. Justification -> Visually maps the customer journey across different segments. All interactions are handled by vanilla JS for a lightweight experience. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFBF8; /* Light Sand */
+        }
+        .nav-button {
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-button.active {
+            color: #3B82F6; /* Blue-600 */
+            border-bottom-color: #3B82F6;
+        }
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+        }
+        .kpi-card {
+            background-color: #FFFFFF;
+            border: 1px solid #E5E7EB;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .kpi-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        .chart-container {
+            position: relative; 
+            width: 100%; 
+            max-width: 600px; 
+            margin-left: auto; 
+            margin-right: auto; 
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) { .chart-container { height: 350px; } }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <header class="text-center mb-10">
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900">Xcel Career Company</h1>
+            <p class="mt-2 text-lg text-gray-600">October 2025 Digital Marketing Plan</p>
+            <div class="mt-4 inline-block bg-blue-100 text-blue-800 text-sm font-semibold px-4 py-2 rounded-full">
+                Q4 Career Launch: Secure Your High-Growth, High-Paying Health Tech Job for 2026.
+            </div>
+        </header>
+
+        <nav class="flex justify-center border-b border-gray-200 mb-8 flex-wrap">
+            <button class="nav-button active py-4 px-6 text-gray-600 hover:text-blue-600 font-medium" data-target="kpis">Dashboard & KPIs</button>
+            <button class="nav-button py-4 px-6 text-gray-600 hover:text-blue-600 font-medium" data-target="paid">Paid Advertising</button>
+            <button class="nav-button py-4 px-6 text-gray-600 hover:text-blue-600 font-medium" data-target="content">Content & SEO</button>
+            <button class="nav-button py-4 px-6 text-gray-600 hover:text-blue-600 font-medium" data-target="social">Social Media</button>
+            <button class="nav-button py-4 px-6 text-gray-600 hover:text-blue-600 font-medium" data-target="email">Email & Nurturing</button>
+        </nav>
+
+        <main>
+            <div id="kpis" class="content-section active">
+                <div class="text-center mb-8">
+                    <h2 class="text-2xl font-bold text-gray-900">October Performance Dashboard</h2>
+                    <p class="mt-1 text-gray-600">This section provides a high-level overview of our primary goals for the month. These KPIs are our measure of success for the Q4 Career Launch initiative.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+                    <div class="kpi-card">
+                        <h3 class="font-semibold text-gray-500">Enrollments</h3>
+                        <p class="text-3xl font-bold text-gray-900">15% Increase</p>
+                        <p class="text-sm text-gray-500">over September</p>
+                    </div>
+                    <div class="kpi-card">
+                        <h3 class="font-semibold text-gray-500">Qualified Leads</h3>
+                        <p class="text-3xl font-bold text-gray-900">500</p>
+                        <p class="text-sm text-gray-500">from new campaigns</p>
+                    </div>
+                    <div class="kpi-card">
+                        <h3 class="font-semibold text-gray-500">Lead-to-Enrollment Rate</h3>
+                        <p class="text-3xl font-bold text-gray-900">&gt; 5%</p>
+                        <p class="text-sm text-gray-500">conversion target</p>
+                    </div>
+                    <div class="kpi-card">
+                        <h3 class="font-semibold text-gray-500">Cost Per Acquisition</h3>
+                        <p class="text-3xl font-bold text-blue-600">Below Target</p>
+                        <p class="text-sm text-gray-500">based on historicals</p>
+                    </div>
+                </div>
+                 <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold text-center text-gray-900 mb-4">Marketing Funnel Visualization</h3>
+                    <div class="chart-container h-64 md:h-80">
+                        <canvas id="funnelChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div id="paid" class="content-section">
+                <div class="text-center mb-8">
+                    <h2 class="text-2xl font-bold text-gray-900">Paid Advertising Strategy</h2>
+                    <p class="mt-1 text-gray-600 max-w-2xl mx-auto">Our paid strategy focuses on capturing high-intent prospects through search and targeting specific professional demographics on social platforms. The goal is to drive direct registrations and quality lead magnet downloads.</p>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="lg:col-span-1 bg-white p-6 rounded-lg shadow-md">
+                         <h3 class="text-xl font-bold text-center text-gray-900 mb-4">Budget Allocation</h3>
+                        <div class="chart-container h-64">
+                           <canvas id="budgetChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6" id="paid-ads-container">
+                    </div>
+                </div>
+            </div>
+
+            <div id="content" class="content-section">
+                 <div class="text-center mb-8">
+                    <h2 class="text-2xl font-bold text-gray-900">Content & SEO Initiatives</h2>
+                    <p class="mt-1 text-gray-600 max-w-2xl mx-auto">This month's content will establish Xcel as a forward-thinking authority. We'll create high-value, SEO-optimized content that addresses key industry trends and prospect pain points, ultimately driving organic traffic and lead generation.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="content-container">
+                </div>
+            </div>
+
+            <div id="social" class="content-section">
+                <div class="text-center mb-8">
+                    <h2 class="text-2xl font-bold text-gray-900">Social Media & Community</h2>
+                    <p class="mt-1 text-gray-600 max-w-2xl mx-auto">Our social strategy is twofold: establish professional authority on LinkedIn and build an authentic, engaging presence on Instagram/Facebook. The core objective is to drive engagement, build a loyal community, and promote our Q4 theme through compelling video content.</p>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6" id="social-container">
+                </div>
+            </div>
+
+            <div id="email" class="content-section">
+                 <div class="text-center mb-8">
+                    <h2 class="text-2xl font-bold text-gray-900">Email & Lead Nurturing</h2>
+                    <p class="mt-1 text-gray-600 max-w-2xl mx-auto">Email is our primary conversion channel. We will use segmented campaigns to deliver personalized, high-impact messages that guide new leads, re-engage warm prospects, and leverage our alumni network to drive enrollments.</p>
+                </div>
+                <div class="space-y-8" id="email-container">
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+<script>
+const planData = {
+    paid: [
+        { 
+            channel: 'Google Ads (Search)',
+            icon: '🔍',
+            focus: 'Targeting High-Intent Keywords (70% Budget). Focus on "Certified Professional Coder," "Clinical Research Coordinator Course," "Medical Coding Certification Online." Utilize Broad Match and Performance Max (PMax) to capture conversational search queries.',
+            angle: '<strong>Income Angle:</strong> "Stop Missing Out! Certified Medical Coders earn up to ₹75K+. Get Certified Online in Q4."<br><strong>Urgency Angle:</strong> "New CPT/ICD-10 Updates Coming. Master 2026 Compliance NOW. Enroll for Oct Batch."',
+            deliverable: '2 PMax Campaigns: 1 for Clinical Research, 1 for Medical Coding. Strong CTA: "Register Now to Secure 2026 Job Placement."'
+        },
+        { 
+            channel: 'LinkedIn Ads',
+            icon: '💼',
+            focus: 'Targeting Working Professionals (30% Budget). Target job titles like \'Lab Technician\', \'Medical Assistant\', \'B.Sc. Life Sciences\', \'Pharmacy Graduate\'. Use Carousel Ads showcasing salary and remote flexibility.',
+            angle: '<strong>Transition Angle:</strong> "Tired of Shift Work? Transition your Medical Knowledge to a Remote, 9-to-5 Coding Career."<br><strong>Advancement Angle:</strong> "Clinical Research: Move from Lab Bench to Trial Manager. Get the certification employers are demanding."',
+            deliverable: 'Lead Generation Forms to capture contact details directly on LinkedIn. Offer a downloadable salary report.'
+        },
+         { 
+            channel: 'Remarketing',
+            icon: '🔄',
+            focus: 'Serve dynamic ads to visitors who viewed the course page but didn\'t enroll.',
+            angle: '<strong>Urgency Angle:</strong> "Still Thinking About It? Only 5 Seats Left in the October Batch. Don\'t let 2026 start without a plan."',
+            deliverable: 'A dedicated remarketing list targeting the past 30 days of website visitors.'
+        },
+    ],
+    content: [
+        {
+            type: 'Blog Post (Coding)',
+            icon: '📝',
+            theme: '"2026 ICD-10-CM Update Prep: Why Oct is the Best Month to Get Certified."',
+            seo: '`ICD-10 updates 2026`, `medical coding changes`, `HCC coding demand`.',
+            promotion: 'Promote heavily on LinkedIn and in email newsletter. Create an accompanying short video for social media.'
+        },
+        {
+            type: 'Blog Post (Clinical)',
+            icon: '🔬',
+            theme: '"The Rise of Decentralized Trials: 3 Tech Skills Every Clinical Research Coordinator Needs."',
+            seo: '`decentralized clinical trials training`, `eClinical software for CRC`, `clinical research job outlook 2026`.',
+            promotion: 'Use for GEO/AEO strategy by ensuring comprehensive answers that Google\'s AI can pull from.'
+        },
+        {
+            type: 'Lead Magnet',
+            icon: '📘',
+            theme: 'FREE Guide: "The Remote Healthcare Career Blueprint: Salaries, Certifications, and Work-From-Home Jobs..."',
+            seo: 'Gated content to generate high-quality leads (required email signup).',
+            promotion: 'Promote via paid social, Google Ads extensions, and a top-bar banner on the website.'
+        }
+    ],
+    social: [
+        {
+            platform: 'LinkedIn',
+            icon: '🔗',
+            focus: 'Professional Authority. (3 posts/week) Use data (salaries, job growth). Feature a "Clinical Research Term of the Day" short video series.',
+            format: 'Professional Graphics, Infographics, Short Vertical Video Testimonials (Success Stories).',
+            goal: 'Promote the FREE Remote Healthcare Career Blueprint guide (Lead Magnet).'
+        },
+        {
+            platform: 'Instagram/Facebook Reels',
+            icon: '📱',
+            focus: 'Behind-the-Scenes & Authenticity. (5 reels/week) Show current students studying, a 1-minute "Day in the Life of a Remote Coder" concept, or quick career FAQs.',
+            format: 'Short-Form Video (15-45 seconds). Engaging captions, trending audio, and relevant hashtags.',
+            goal: 'Drive traffic to the landing page with an enticing offer code (e.g., OCT50 for 10% off).'
+        },
+        {
+            platform: 'Community Building',
+            icon: '💬',
+            focus: 'Host a Live Q&A Webinar: "Ask a Certified Pro: Making the Jump to a 6-Figure Healthcare Career."',
+            format: 'Live event on Zoom or Facebook/LinkedIn Live. Encourage audience participation and questions.',
+            goal: 'Capture sign-ups using Eventbrite/Landing Page. Follow up with attendees via email nurturing sequence.'
+        }
+    ],
+    email: [
+        {
+            segment: 'New Leads (Oct)',
+            objective: '3-part sequence focused on Trust & Value.',
+            offer: 'Offer the "OCTOBER POWER UP" Bundle: Free 1:1 Career Consultation + 10% off any course enrollment before Oct 31st.'
+        },
+        {
+            segment: 'Warm Leads (Existing)',
+            objective: '3-part sequence focused on Urgency & ROI. Highlight specific job titles and earning potential.',
+            offer: 'Email 1: "You\'re 90% of the way there... Time to lock in your future." Email 2: Testimonial/Success Story. Email 3: Final Reminder for the October Power Up discount.'
+        },
+        {
+            segment: 'Alumni List',
+            objective: 'Referral Campaign.',
+            offer: 'Ask alumni to refer a friend. Offer a 5% referral bonus if their friend enrolls in October.'
+        }
+    ]
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+    const navButtons = document.querySelectorAll('.nav-button');
+    const contentSections = document.querySelectorAll('.content-section');
+
+    const renderPaidAds = () => {
+        const container = document.getElementById('paid-ads-container');
+        if(!container) return;
+        let html = '';
+        planData.paid.slice(0, 2).forEach(ad => {
+             html += `
+                <div class="bg-white p-6 rounded-lg shadow-md flex flex-col">
+                    <h4 class="text-lg font-bold mb-2 flex items-center"><span class="text-2xl mr-2">${ad.icon}</span>${ad.channel}</h4>
+                    <div class="text-sm text-gray-600 space-y-4 flex-grow">
+                        <p><strong>Focus:</strong> ${ad.focus}</p>
+                        <p><strong>Angle:</strong> ${ad.angle}</p>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-gray-200">
+                        <p class="text-sm font-semibold text-blue-600"><strong>Deliverable:</strong> ${ad.deliverable}</p>
+                    </div>
+                </div>
+            `;
+        });
+        const remarketingAd = planData.paid[2];
+        html += `
+            <div class="md:col-span-2 bg-white p-6 rounded-lg shadow-md flex flex-col">
+                <h4 class="text-lg font-bold mb-2 flex items-center"><span class="text-2xl mr-2">${remarketingAd.icon}</span>${remarketingAd.channel}</h4>
+                <div class="text-sm text-gray-600 space-y-4 flex-grow">
+                    <p><strong>Focus:</strong> ${remarketingAd.focus}</p>
+                    <p><strong>Angle:</strong> ${remarketingAd.angle}</p>
+                </div>
+                <div class="mt-4 pt-4 border-t border-gray-200">
+                    <p class="text-sm font-semibold text-blue-600"><strong>Deliverable:</strong> ${remarketingAd.deliverable}</p>
+                </div>
+            </div>`;
+        container.innerHTML = html;
+    };
+    
+    const renderContent = () => {
+        const container = document.getElementById('content-container');
+        if(!container) return;
+        let html = '';
+        planData.content.forEach(item => {
+            html += `
+                <div class="bg-white p-6 rounded-lg shadow-md flex flex-col">
+                    <h4 class="text-lg font-bold mb-2 flex items-center"><span class="text-2xl mr-2">${item.icon}</span>${item.type}</h4>
+                    <div class="text-sm text-gray-600 space-y-3 flex-grow">
+                        <p><strong>Theme:</strong> ${item.theme}</p>
+                        <p><strong>SEO Focus:</strong> <span class="bg-gray-100 p-1 rounded font-mono text-xs">${item.seo}</span></p>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-gray-200">
+                        <p class="text-sm font-semibold text-blue-600"><strong>Promotion:</strong> ${item.promotion}</p>
+                    </div>
+                </div>
+            `;
+        });
+        container.innerHTML = html;
+    };
+
+    const renderSocial = () => {
+        const container = document.getElementById('social-container');
+        if(!container) return;
+        let html = '';
+        planData.social.forEach(item => {
+            html += `
+                <div class="bg-white p-6 rounded-lg shadow-md flex flex-col">
+                    <h4 class="text-lg font-bold mb-2 flex items-center"><span class="text-2xl mr-2">${item.icon}</span>${item.platform}</h4>
+                    <div class="text-sm text-gray-600 space-y-3 flex-grow">
+                        <p><strong>Focus:</strong> ${item.focus}</p>
+                        <p><strong>Format:</strong> ${item.format}</p>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-gray-200">
+                        <p class="text-sm font-semibold text-blue-600"><strong>Goal:</strong> ${item.goal}</p>
+                    </div>
+                </div>
+            `;
+        });
+        container.innerHTML = html;
+    };
+
+    const renderEmail = () => {
+        const container = document.getElementById('email-container');
+        if(!container) return;
+        let html = '';
+        planData.email.forEach(item => {
+            html += `
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h4 class="text-lg font-bold mb-2 text-gray-900">${item.segment}</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-600">
+                        <div>
+                            <p class="font-semibold mb-1">Objective:</p>
+                            <p>${item.objective}</p>
+                        </div>
+                        <div>
+                            <p class="font-semibold mb-1 text-blue-600">Key Offer:</p>
+                            <p>${item.offer}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+        container.innerHTML = html;
+    };
+
+    const createFunnelChart = () => {
+        const ctx = document.getElementById('funnelChart');
+        if (!ctx) return;
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['New Leads', 'Qualified Leads (Goal)', 'Enrollments (Projected)'],
+                datasets: [{
+                    label: 'Marketing Funnel',
+                    data: [1000, 500, 25],
+                    backgroundColor: [
+                        'rgba(59, 130, 246, 0.7)',
+                        'rgba(34, 197, 94, 0.7)',
+                        'rgba(249, 115, 22, 0.7)',
+                    ],
+                    borderColor: [
+                        'rgba(59, 130, 246, 1)',
+                        'rgba(34, 197, 94, 1)',
+                        'rgba(249, 115, 22, 1)',
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                if (context.parsed !== null) {
+                                    if(context.label === 'Enrollments (Projected)') {
+                                        label += context.raw + ' (based on 5% conversion)';
+                                    } else {
+                                        label += context.raw;
+                                    }
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    };
+    
+    const createBudgetChart = () => {
+        const ctx = document.getElementById('budgetChart');
+        if(!ctx) return;
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Google Ads', 'LinkedIn Ads'],
+                datasets: [{
+                    label: 'Budget Allocation %',
+                    data: [70, 30],
+                    backgroundColor: [
+                        'rgba(59, 130, 246, 0.7)',
+                        'rgba(34, 197, 94, 0.7)',
+                    ],
+                    borderColor: [
+                         'rgba(59, 130, 246, 1)',
+                        'rgba(34, 197, 94, 1)',
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: {
+                            callback: function(value) {
+                                return value + '%'
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    };
+
+    navButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            navButtons.forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+
+            const targetId = button.dataset.target;
+            contentSections.forEach(section => {
+                section.classList.remove('active');
+                if (section.id === targetId) {
+                    section.classList.add('active');
+                }
+            });
+        });
+    });
+
+    renderPaidAds();
+    renderContent();
+    renderSocial();
+    renderEmail();
+    createFunnelChart();
+    createBudgetChart();
+});
+</script>
+
+</body>
+</html>
